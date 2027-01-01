@@ -1,0 +1,17 @@
+/* Generated. One rule per rendered picture: light map (blended onto the colour) and the mask that says where the colour goes. */
+.m-blush i { background-image: url(../assets/img/blush-light.webp); -webkit-mask-image: url(../assets/img/blush-mask.webp); mask-image: url(../assets/img/blush-mask.webp); }
+.m-bralette i { background-image: url(../assets/img/bralette-light.webp); -webkit-mask-image: url(../assets/img/bralette-mask.webp); mask-image: url(../assets/img/bralette-mask.webp); }
+.m-bride i { background-image: url(../assets/img/bride-light.webp); -webkit-mask-image: url(../assets/img/bride-mask.webp); mask-image: url(../assets/img/bride-mask.webp); }
+.m-brief i { background-image: url(../assets/img/brief-light.webp); -webkit-mask-image: url(../assets/img/brief-mask.webp); mask-image: url(../assets/img/brief-mask.webp); }
+.m-cami i { background-image: url(../assets/img/cami-light.webp); -webkit-mask-image: url(../assets/img/cami-mask.webp); mask-image: url(../assets/img/cami-mask.webp); }
+.m-foundation i { background-image: url(../assets/img/foundation-light.webp); -webkit-mask-image: url(../assets/img/foundation-mask.webp); mask-image: url(../assets/img/foundation-mask.webp); }
+.m-gloss i { background-image: url(../assets/img/gloss-light.webp); -webkit-mask-image: url(../assets/img/gloss-mask.webp); mask-image: url(../assets/img/gloss-mask.webp); }
+.m-liner i { background-image: url(../assets/img/liner-light.webp); -webkit-mask-image: url(../assets/img/liner-mask.webp); mask-image: url(../assets/img/liner-mask.webp); }
+.m-lipstick i { background-image: url(../assets/img/lipstick-light.webp); -webkit-mask-image: url(../assets/img/lipstick-mask.webp); mask-image: url(../assets/img/lipstick-mask.webp); }
+.m-parcel i { background-image: url(../assets/img/parcel-light.webp); -webkit-mask-image: url(../assets/img/parcel-mask.webp); mask-image: url(../assets/img/parcel-mask.webp); }
+.m-pj i { background-image: url(../assets/img/pj-light.webp); -webkit-mask-image: url(../assets/img/pj-mask.webp); mask-image: url(../assets/img/pj-mask.webp); }
+.m-polish i { background-image: url(../assets/img/polish-light.webp); -webkit-mask-image: url(../assets/img/polish-mask.webp); mask-image: url(../assets/img/polish-mask.webp); }
+.m-robe i { background-image: url(../assets/img/robe-light.webp); -webkit-mask-image: url(../assets/img/robe-mask.webp); mask-image: url(../assets/img/robe-mask.webp); }
+.m-slip i { background-image: url(../assets/img/slip-light.webp); -webkit-mask-image: url(../assets/img/slip-mask.webp); mask-image: url(../assets/img/slip-mask.webp); }
+.m-smear i, .smear .chip-art::before { background-image: url(../assets/img/smear-light.webp); -webkit-mask-image: url(../assets/img/smear-mask.webp); mask-image: url(../assets/img/smear-mask.webp); }
+.m-softbra i { background-image: url(../assets/img/softbra-light.webp); -webkit-mask-image: url(../assets/img/softbra-mask.webp); mask-image: url(../assets/img/softbra-mask.webp); }
