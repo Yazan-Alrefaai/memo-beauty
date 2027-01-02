@@ -1,22 +1,22 @@
-// State and rules: language, tone, bag, orders, owner edits. Kept in localStorage, no server.
+// State and rules: language, bag, orders, owner edits. Kept in localStorage, no server.
 (function () {
-  const KEY = 'memo.';
+  const KEY = 'memo2.'; // changed with the new catalogue, so nothing old is mixed in
   const read = (k, fallback) => {
     try { const v = localStorage.getItem(KEY + k); return v === null ? fallback : JSON.parse(v); } catch { return fallback; }
   };
   // returns false when the browser refuses (private mode, storage full)
   const write = (k, v) => { try { localStorage.setItem(KEY + k, JSON.stringify(v)); return true; } catch { return false; } };
 
-  const TONES = window.MEMO_TONES, COLORS = window.MEMO_COLORS, SIZES = window.MEMO_SIZES;
+  const COLORS = window.MEMO_COLORS, SIZES = window.MEMO_SIZES;
   const money = n => Math.round(n * 100) / 100;
 
   const sampleOrders = () => {
     const ago = h => Date.now() - h * 3600e3;
     return [
       { id: 'S-102', at: ago(3), sample: true, status: 'new', name: 'رنا', phone: '', city: 'damascus', address: 'المزة', note: '', plain: true, quiet: true, fee: 2,
-        lines: [{ id: 'smooth-bra', shade: 't3', size: '75B', qty: 2, price: 14 }, { id: 'light-foundation', shade: 't3', size: '', qty: 1, price: 15 }] },
+        lines: [{ id: 'black-bra', shade: 'black', size: '75B', qty: 1, price: 19 }, { id: 'foundation', shade: 'medium', size: '', qty: 1, price: 15 }] },
       { id: 'S-101', at: ago(27), sample: true, status: 'sent', name: 'لمى', phone: '', city: 'homs', address: 'الإنشاءات', note: 'اسم العروس: سارة', plain: false, quiet: false, fee: 4,
-        lines: [{ id: 'bride-box', shade: 'sugar', size: 'M', qty: 1, price: 85 }] }
+        lines: [{ id: 'bride-box', shade: 'cream', size: 'M', qty: 1, price: 85 }] }
     ];
   };
 
@@ -24,7 +24,6 @@
     money,
     sync() {
       S.lang = read('lang', 'ar') === 'en' ? 'en' : 'ar';
-      S.tone = TONES.some(t => t.id === read('tone')) ? read('tone') : 't3';
       S.bag = read('bag', []);
       S.orders = read('orders', null) || sampleOrders();
       S.edits = read('edits', {});
@@ -32,7 +31,6 @@
     },
 
     setLang(l) { S.lang = l; write('lang', l); },
-    setTone(t) { S.tone = t; write('tone', t); },
 
     /* ---------- catalogue ---------- */
     all() { // owner view: includes hidden products
@@ -44,11 +42,9 @@
     sizes(p) { return Array.isArray(p.sizes) ? p.sizes : (SIZES[p.sizes] || []); },
 
     /* ---------- colour ---------- */
-    shade(id) { return TONES.find(t => t.id === id) || COLORS.find(c => c.id === id) || null; },
-    isTone: id => TONES.some(t => t.id === id),
-    shadesOf(p) { return [...(p.tones ? TONES : []), ...p.shades.map(id => COLORS.find(c => c.id === id)).filter(Boolean)]; },
-    hasShade(p, id) { return S.isTone(id) ? !!p.tones : p.shades.includes(id); },
-    defaultShade(p) { return p.tones ? S.tone : (p.shades[0] || ''); },
+    shade: id => COLORS.find(c => c.id === id) || null,
+    shadesOf: p => p.shades.map(S.shade).filter(Boolean),
+    defaultShade: p => p.shades[0] || '',
 
     /* ---------- bag ---------- */
     key: l => [l.id, l.shade, l.size].join('|'),

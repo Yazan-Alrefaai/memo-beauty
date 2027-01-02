@@ -4,57 +4,54 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>لانجري ومكياج | ميمو بيوتي</title>
-  <meta name="description" content="لانجري ومكياج بدرجة بشرتك. اختاري الدرجة، واطلبي عالواتساب، وبيوصلك بكيس سادة.">
+  <meta name="description" content="لانجري وملابس نوم ومكياج. اطلبي عبر واتساب وادفعي عند الاستلام، بتغليف يحفظ خصوصيتك.">
   <!-- demo: keeps the sample shop out of search engines, remove when it opens for real -->
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#D39E75">
+  <meta name="theme-color" content="#FFFFFF">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ميمو بيوتي | النود الصح ما بيبيّن">
-  <meta property="og:description" content="لانجري ومكياج بدرجة بشرتك. الطلب عالواتساب والدفع عند الاستلام.">
+  <meta property="og:title" content="ميمو بيوتي | لانجري ومكياج">
+  <meta property="og:description" content="لانجري وملابس نوم ومكياج. الطلب عبر واتساب والدفع عند الاستلام.">
   <!-- full https:// addresses on purpose, WhatsApp and Instagram ignore short ones. Change both when the site moves -->
   <meta property="og:url" content="https://yazan-alrefaai.github.io/memo-beauty/">
-  <meta property="og:image" content="https://yazan-alrefaai.github.io/memo-beauty/assets/img/share.jpg">
+  <meta property="og:image" content="https://yazan-alrefaai.github.io/memo-beauty/assets/img/share-2.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rakkas&family=Readex+Pro:wght@300..600&display=swap">
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/pictures.css">
-  <script>if (location.protocol === 'file:') document.write('<link rel="stylesheet" href="css/pictures-offline.css">');</script>
-  <script defer src="js/config.js"></script>
-  <script defer src="js/products.js"></script>
-  <script defer src="js/i18n.js"></script>
-  <script defer src="js/store.js"></script>
-  <script defer src="js/ui.js"></script>
-  <script defer src="js/owner.js"></script>
-  <script defer src="js/app.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Marcellus&display=swap">
+  <link rel="stylesheet" href="css/styles.css?v=2">
+  <script defer src="js/config.js?v=2"></script>
+  <script defer src="js/products.js?v=2"></script>
+  <script defer src="js/i18n.js?v=2"></script>
+  <script defer src="js/store.js?v=2"></script>
+  <script defer src="js/ui.js?v=2"></script>
+  <script defer src="js/owner.js?v=2"></script>
+  <script defer src="js/app.js?v=2"></script>
 </head>
 <body data-page="home">
-  <a class="skip" href="#main" onclick="document.getElementById('main').focus();return false">روحي عالمحتوى</a>
+  <a class="skip" href="#main" onclick="document.getElementById('main').focus();return false">الانتقال إلى المحتوى</a>
 
+  <p class="bar" id="bar"></p>
   <header class="top">
-    <a class="brand" href="#/">ميمو بيوتي</a>
-    <nav class="nav" data-links></nav>
-    <div class="tools">
-      <a id="to-shop" href="#/shop"></a>
+    <div class="top-a">
+      <button type="button" class="ico" id="menu-btn"></button>
+      <nav class="nav" data-links></nav>
+    </div>
+    <a class="logo" href="#/" dir="ltr">MEMO BEAUTY</a>
+    <div class="top-z">
       <button type="button" id="lang"></button>
-      <button type="button" id="bag-btn"></button>
+      <button type="button" class="ico" id="bag-btn"></button>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
-    <noscript><p style="padding:2rem">المحل بيحتاج JavaScript مشان يشتغل. فعّليه من إعدادات المتصفح وافتحي الصفحة من جديد.</p></noscript>
+    <noscript><p style="padding:2rem">يحتاج المحل إلى JavaScript ليعمل. فعّليه من إعدادات المتصفح ثم افتحي الصفحة من جديد.</p></noscript>
   </main>
 
-  <footer class="foot">
-    <a class="brand" href="#/">ميمو بيوتي</a>
-    <nav data-links></nav>
-    <nav id="foot-x"></nav>
-    <p id="foot-demo"></p>
-  </footer>
+  <footer class="foot" id="foot"></footer>
 
+  <dialog id="menu" class="drawer from-start"></dialog>
   <dialog id="bag" class="drawer"></dialog>
   <dialog id="sizer" class="pop"></dialog>
   <div id="toast" role="status"></div>

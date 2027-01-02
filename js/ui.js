@@ -3,7 +3,7 @@
   const S = window.Store, C = window.MEMO;
 
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  // t('nav.size') or t('left', { n: 2 })
+  // t('nav.all') or t('left', { n: 2 })
   const t = (path, vars) => {
     let v = path.split('.').reduce((o, k) => (o ? o[k] : undefined), window.MEMO_TEXT[S.lang]);
     if (vars && 'n' in vars && v && typeof v === 'object') v = v[new Intl.PluralRules(S.lang).select(vars.n)] ?? v.other; // Arabic has up to six plural forms
@@ -15,29 +15,32 @@
   const price = n => `<bdi dir="ltr" class="price">${esc(plainPrice(n))}</bdi>`;
   const shop = () => tr(C.name);
 
-  // Product picture. Rendered art = colour layer (masked) + light/shadow layer, so any shade can be applied live.
-  const pic = (p, shade, o = {}) => {
-    const alt = o.alt === undefined ? '' : esc(o.alt);
-    const load = o.eager ? 'eager' : 'lazy';
-    if (p.photo) return `<span class="pic"><img class="photo" src="${esc(p.photo)}" alt="${alt}" loading="${load}" decoding="async"></span>`;
-    const c = S.shade(shade);
-    return `<span class="pic m-${esc(p.img)}"${c ? ` style="--c:${c.hex}"` : ''}><i></i><img src="assets/img/${esc(p.img)}.webp" alt="${alt}" width="800" height="1000" loading="${load}" decoding="async"></span>`;
-  };
+  // Photos: assets/img/<name>-600.webp and <name>-1200.webp. A photo added from the dashboard is a data: address.
+  const own = name => /^data:|\//.test(name);
+  const file = (name, w) => (own(name) ? name : `assets/img/${name}-${w}.webp`);
+  const img = (name, o = {}) => `<img src="${esc(file(name, 600))}"${own(name) ? '' : ` srcset="${esc(file(name, 600))} 600w, ${esc(file(name, 1200))} 1200w" sizes="${o.sizes || '(min-width: 680px) 25vw, 50vw'}"`} alt="${esc(o.alt || '')}" width="600" height="900" decoding="async" ${o.eager ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
+  // every photo of a product, the ones of the chosen colour last
+  const photos = (p, shade) => (p.photo ? [p.photo] : [...(p.photos || []), ...((p.byShade || {})[shade] || [])]);
+  // small picture for bag, orders and dashboard
+  const pic = (p, shade) => `<span class="pic">${((p.shadeThumb && (p.byShade || {})[shade]) || photos(p)).slice(0, 1).map(n => img(n, { sizes: '96px' })).join('')}</span>`;
 
-  // Shade picker. Skin tones are cream smears, makeup colours are lipstick tips, fabric colours are pinked satin swatches.
-  const chips = (list, name, current, kind) => list.map(c => {
-    const look = S.isTone(c.id) ? 'smear' : kind === 'makeup' ? 'tip' : 'cloth';
-    return `<label class="chip ${look}" style="--c:${c.hex}"><input type="radio" name="${name}" value="${c.id}"${c.id === current ? ' checked' : ''}><span class="chip-art" aria-hidden="true"></span><span class="chip-name">${esc(tr(c))}</span></label>`;
-  }).join('');
+  const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${{
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    bag: '<path d="M5.5 8.5h13l1 11.5h-15z"/><path d="M9 11V7.5a3 3 0 0 1 6 0V11"/>',
+    close: '<path d="m6 6 12 12M18 6 6 18"/>',
+    truck: '<path d="M2.5 6.5h11v10h-11zM13.5 10h4l4 3.5v3h-8z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>',
+    cash: '<rect x="2.5" y="6.5" width="19" height="11"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/>',
+    box: '<path d="m4 8 8-4 8 4v8.5l-8 4-8-4z"/><path d="m4 8 8 4 8-4M12 12v8.5"/>',
+    swap: '<path d="M4 9h14.5L15 5.5M20 15H5.5L9 18.5"/>'
+  }[name]}</svg>`;
 
-  const card = (p, shade, o = {}) => {
-    const sh = shade || S.defaultShade(p), all = S.shadesOf(p), c = S.shade(sh);
-    const dots = all.length > 1 ? `<span class="dots" aria-hidden="true">${all.slice(0, 6).map(x => `<i style="--c:${x.hex}"${x.id === sh ? ' class="on"' : ''}></i>`).join('')}</span>` : '';
-    return `<li class="card"><a href="#/p/${encodeURIComponent(p.id)}${sh ? '?shade=' + sh : ''}">
-      ${pic(p, sh, o)}
-      <b>${esc(tr(p.name))}</b>
-      <span class="card-s">${esc(p.stock < 1 ? t('out') : tr(p.line))}</span>
-      <span class="card-p">${price(p.price)}${dots}</span>${c ? `<span class="sr">${esc(tr(c))}</span>` : ''}</a></li>`;
+  const swatches = (list, current) => list.map(c => `<label class="dot" style="--c:${c.hex}"><input type="radio" name="shade" value="${c.id}"${c.id === current ? ' checked' : ''}><span aria-hidden="true"></span><span class="sr">${esc(tr(c))}</span></label>`).join('');
+
+  const card = p => {
+    const list = photos(p, S.defaultShade(p)).slice(0, 2);
+    return `<li class="card"><a href="#/p/${encodeURIComponent(p.id)}">
+      <span class="pic${list[1] ? ' two' : ''}">${list.map(n => img(n)).join('')}${p.stock < 1 ? `<em>${esc(t('out'))}</em>` : ''}</span>
+      <b>${esc(tr(p.name))}</b>${price(p.price)}</a></li>`;
   };
 
   let timer;
@@ -64,5 +67,5 @@
     return L.join('\n');
   };
 
-  window.UI = { esc, t, tr, price, plainPrice, shop, pic, chips, card, toast, waLink, cityOf, orderText };
+  window.UI = { esc, t, tr, price, plainPrice, shop, img, pic, photos, icon, swatches, card, toast, waLink, cityOf, orderText };
 })();

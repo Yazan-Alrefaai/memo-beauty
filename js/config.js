@@ -1,6 +1,7 @@
 // Everything the shop owner may want to change lives here.
 window.MEMO = {
   name: { ar: 'ميمو بيوتي', en: 'Memo Beauty' },
+  logo: 'MEMO BEAUTY', // the name at the top of every page, same in both languages
 
   // Digits only, with country code, e.g. '9639XXXXXXXX'.
   // Empty = WhatsApp opens and asks who to send the order to (good for showing the demo).
@@ -12,8 +13,11 @@ window.MEMO = {
   // Prices in products.js are in this currency.
   currency: '$',
 
-  // true = show the "demo" strip and allow the owner page to be opened from the footer.
+  // true = show the "demo" note and allow the dashboard to be opened from the menu.
   demo: true,
+
+  // Products on the home page, in this order. Products added from the dashboard come first.
+  featured: ['satin-bralette', 'foundation', 'white-bralette', 'liquid-lipstick', 'black-bra', 'mascara', 'lace-brief', 'lip-gloss'],
 
   // Sample fees. Replace with the real ones.
   delivery: [

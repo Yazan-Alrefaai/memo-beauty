@@ -1,7 +1,7 @@
 // One-page shop dashboard (demo). Data lives in this browser only.
 (function () {
   const S = window.Store, C = window.MEMO, U = window.UI, { esc, t, tr, price, pic } = U;
-  const CATS = ['lingerie', 'makeup', 'bride'];
+  const CATS = ['lingerie', 'night', 'makeup', 'bride'];
   const when = ms => new Intl.DateTimeFormat(S.lang === 'ar' ? 'ar-SY-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(ms);
 
   const stats = () => {
@@ -19,7 +19,7 @@
   // 09… is a Syrian mobile: wa.me needs 963 in front
   const intl = p => (/^09/.test(p) ? '963' + p.slice(1) : p.replace(/^(\+|00)/, '')).replace(/\D/g, '');
 
-  const item = p => `<li class="itm${p.hidden ? ' off' : ''}">${pic(p, S.defaultShade(p))}<b>${esc(tr(p.name))}</b>
+  const item = p => `<li class="itm${p.hidden ? ' off' : ''}">${pic(p)}<b>${esc(tr(p.name))}</b>
     <label><span>${esc(t('oPrice'))} (${esc(C.currency)})</span><input type="number" inputmode="decimal" min="0.5" step="0.5" value="${esc(p.price)}" data-own="price" data-id="${esc(p.id)}"></label>
     <label><span>${esc(t('oStock'))}</span><input type="number" inputmode="numeric" min="0" step="1" value="${esc(p.stock)}" data-own="stock" data-id="${esc(p.id)}"></label>
     <label class="tick"><input type="checkbox" data-own="show" data-id="${esc(p.id)}"${p.hidden ? '' : ' checked'}><span>${esc(t('oShow'))}</span></label>
@@ -83,7 +83,7 @@
     Object.entries(bad).forEach(([k, m]) => err(form, k, m));
     const first = Object.keys(bad).find(k => bad[k]); if (first) { form.elements[first].focus(); return; }
     const sizes = String(v.sizes).split(/[,،]/).map(s => s.trim()).filter(Boolean).slice(0, 12);
-    const p = { id: 'own-' + Date.now().toString(36), custom: true, cat: v.cat, photo, price: cost, stock: Math.max(0, Math.floor(+v.stock || 0)), sizes, shades: [], name: { ar: name, en: name }, line: '', desc: '', care: '' };
+    const p = { id: 'own-' + Date.now().toString(36), custom: true, cat: v.cat, photo, price: cost, stock: Math.max(0, Math.floor(+v.stock || 0)), sizes, shades: [], name: { ar: name, en: name }, desc: '', care: '' };
     if (!S.addProduct(p)) { err(form, 'photo', t('eFull')); return; }
     photo = ''; U.toast(t('oAdded')); location.hash = '#/p/' + p.id;
   });
